@@ -1,0 +1,2020 @@
+/* 全局变量 - 亮色主题 */
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-muted: #adb5bd;
+    --border-color: #dee2e6;
+    --accent-color: #0d6efd;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --shadow-hover: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+/* 暗色主题 */
+[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #404040;
+    --text-primary: #ffffff;
+    --text-secondary: #e9ecef;
+    --text-muted: #adb5bd;
+    --border-color: #495057;
+    --accent-color: #0d6efd;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
+}
+
+/* 基础样式 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: var(--transition);
+    min-height: 100vh;
+}
+
+/* 导航栏样式 */
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.navbar-brand i {
+    margin-right: 0.5rem;
+    color: #ffc107;
+}
+
+/* 进度指示器 */
+.progress-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.progress-steps::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 2rem;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.step-label {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.step.active .step-number {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+.step.completed .step-number {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+}
+
+.step.active .step-label,
+.step.completed .step-label {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* 卡片样式 */
+.card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.card-header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.25rem;
+}
+
+.card-title i {
+    margin-right: 0.5rem;
+    color: var(--accent-color);
+}
+
+/* 上传区域样式 */
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: 0.75rem;
+    padding: 3rem 2rem;
+    text-align: center;
+    background-color: var(--bg-secondary);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    border-color: var(--accent-color);
+    background-color: var(--bg-tertiary);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.upload-content h6 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.upload-content p {
+    margin-bottom: 1.5rem;
+}
+
+/* 数据预览样式 */
+.data-preview-empty {
+    padding: 3rem 2rem;
+    text-align: center;
+    background-color: var(--bg-secondary);
+    border-radius: 0.5rem;
+}
+
+.data-preview-table {
+    max-height: 400px;
+    overflow: auto;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.table {
+    color: var(--text-primary);
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: var(--bg-secondary);
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: var(--bg-secondary);
+}
+
+.table td, .table th {
+    border-color: var(--border-color);
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+/* 表单样式 */
+.form-control,
+.form-select {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bg-primary);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* 按钮样式 */
+.btn {
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: var(--transition);
+}
+
+.btn i {
+    margin-right: 0.5rem;
+}
+
+.btn:last-child i,
+.btn-sm i {
+    margin-right: 0.25rem;
+}
+
+/* 图表容器样式 */
+.chart-container-empty {
+    padding: 3rem 2rem;
+    text-align: center;
+    background-color: var(--bg-secondary);
+    border-radius: 0.5rem;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#chart {
+    max-height: 400px;
+    background-color: var(--bg-primary);
+    border-radius: 0.5rem;
+}
+
+/* 模板样式 */
+.templates-empty {
+    padding: 3rem 2rem;
+    text-align: center;
+    background-color: var(--bg-secondary);
+    border-radius: 0.5rem;
+}
+
+.template-item {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.template-item:hover {
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow);
+}
+
+.template-item:last-child {
+    margin-bottom: 0;
+}
+
+.template-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.template-description {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.template-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.template-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.template-actions .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+/* 模态框样式 */
+.modal-content {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+}
+
+.modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+.modal-footer {
+    border-top-color: var(--border-color);
+}
+
+.modal-title {
+    color: var(--text-primary);
+}
+
+/* 主题切换按钮样式 */
+#themeToggle {
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+#themeToggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 警告框样式 */
+.alert {
+    border-radius: 0.5rem;
+    border: none;
+}
+
+.alert-success {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: var(--success-color);
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--danger-color);
+}
+
+.alert-warning {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: var(--warning-color);
+}
+
+.alert-info {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--accent-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .progress-steps {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .progress-steps::before {
+        display: none;
+    }
+    
+    .step {
+        margin: 0;
+    }
+    
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+    
+    .upload-icon {
+        font-size: 2rem;
+    }
+    
+    .data-preview-empty,
+    .chart-container-empty,
+    .templates-empty {
+        padding: 2rem 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .upload-area {
+        padding: 1.5rem 1rem;
+    }
+    
+    .btn {
+        font-size: 0.875rem;
+    }
+    
+    .template-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-content {
+    animation: fadeIn 0.3s ease;
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    border-top-color: var(--accent-color);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 工具提示样式 */
+.tooltip {
+    opacity: 0.9;
+}
+
+.tooltip-inner {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    font-size: 0.75rem;
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: var(--border-color);
+}
+
+.tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+    border-bottom-color: var(--border-color);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* 输入焦点样式 */
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+}
+
+/* 无数据状态 */
+.no-data {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+}
+
+.no-data i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* 成功状态 */
+.success-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--success-color);
+}
+
+.success-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* 错误状态 */
+.error-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--danger-color);
+}
+
+.error-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* 图表样式调整 */
+.chart-container {
+    position: relative;
+    height: 400px;
+    background-color: var(--bg-primary);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+/* 全屏图表样式 */
+.fullscreen-chart {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9999 !important;
+    background-color: var(--bg-primary) !important;
+    padding: 2rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.fullscreen-chart canvas {
+    max-width: 100% !important;
+    max-height: 100% !important;
+}
+
+/* 图表操作按钮 */
+.chart-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.chart-actions .btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* 颜色选择样式 */
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.color-options .form-check {
+    margin: 0;
+}
+
+.color-options .form-check-label {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: var(--transition);
+    background-color: var(--bg-secondary);
+}
+
+.color-options .form-check-input:checked + .form-check-label {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.form-control-color {
+    height: 38px;
+    width: 60px;
+    border-radius: 0.375rem;
+}
+
+/* 聚合选项提示样式 */
+.aggregation-preview {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.aggregation-preview .preview-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.aggregation-preview .preview-content {
+    color: var(--text-secondary);
+}
+
+/* 数据统计样式 */
+.data-stats {
+    background-color: var(--bg-secondary);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+}
+
+.data-stats .col {
+    border-right: 1px solid var(--border-color);
+}
+
+.data-stats .col:last-child {
+    border-right: none;
+}
+
+/* 打印样式 */
+@media print {
+    .navbar,
+    .progress-steps,
+    .btn,
+    .template-actions {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    body {
+        background-color: white;
+        color: black;
+    }
+}
+
+/* 数据表格样式 */
+.data-table {
+    width: 100%;
+    max-height: 500px;
+    overflow: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+}
+
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    word-wrap: break-word;
+    max-width: 200px;
+}
+
+.data-table th {
+    background: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.data-table tbody tr:hover {
+    background: var(--hover-color);
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="dark"] .data-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* 表格工具栏 */
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 8px 8px 0 0;
+}
+
+.table-info {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.table-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.table-search {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 13px;
+    width: 200px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border-radius: 0 0 8px 8px;
+}
+
+.pagination-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: var(--hover-color);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 移动端和响应式优化 */
+@media (max-width: 768px) {
+    /* 导航栏优化 */
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    .navbar-nav .nav-link {
+        font-size: 0.9rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    /* 步骤条优化 */
+    .progress-steps {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .step {
+        width: 100%;
+        margin: 0;
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+    
+    .step .step-number {
+        margin-right: 0.5rem;
+    }
+    
+    /* 卡片优化 */
+    .card {
+        margin-bottom: 1rem;
+        border-radius: 8px;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    /* 表单优化 */
+    .form-select,
+    .form-control {
+        font-size: 16px; /* 防止iOS缩放 */
+        padding: 0.75rem;
+    }
+    
+    .form-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    
+    /* 按钮优化 */
+    .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+        min-height: 44px; /* 触摸友好 */
+    }
+    
+    .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        min-height: 36px;
+    }
+    
+    /* 图表容器优化 */
+    #chartContainer {
+        margin: 0.5rem 0;
+        padding: 0.5rem;
+        min-height: 300px;
+    }
+    
+    #chart {
+        height: 300px !important;
+    }
+    
+    /* 图表操作按钮优化 */
+    .chart-actions {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+    
+    .chart-actions .btn {
+        flex: 1;
+        min-width: 120px;
+    }
+    
+    /* 表格优化 */
+    .data-table {
+        font-size: 0.8rem;
+        max-height: 400px;
+    }
+    
+    .data-table th,
+    .data-table td {
+        padding: 8px 12px;
+        max-width: 150px;
+    }
+    
+    .table-toolbar {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+    }
+    
+    .table-search {
+        width: 100%;
+        font-size: 16px; /* 防止iOS缩放 */
+    }
+    
+    .table-actions {
+        justify-content: center;
+    }
+    
+    /* 模板卡片优化 */
+    .template-card {
+        margin-bottom: 0.75rem;
+    }
+    
+    .template-actions {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .template-actions .btn {
+        width: 100%;
+        margin: 0;
+    }
+    
+    /* 全屏模式优化 */
+    .fullscreen-chart {
+        padding: 1rem;
+    }
+    
+    .fullscreen-chart #chart {
+        height: calc(100vh - 120px) !important;
+    }
+}
+
+/* 超小屏幕优化 */
+@media (max-width: 480px) {
+    .container-fluid {
+        padding: 0.5rem;
+    }
+    
+    .card-body {
+        padding: 0.75rem;
+    }
+    
+    .progress-steps {
+        padding: 0.5rem;
+    }
+    
+    .step {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    #chart {
+        height: 250px !important;
+    }
+    
+    .chart-actions .btn {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+    }
+    
+    .data-table th,
+    .data-table td {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+        max-width: 100px;
+    }
+}
+
+/* 横屏模式优化 */
+@media (max-height: 500px) and (orientation: landscape) {
+    .progress-steps {
+        display: none; /* 横屏时隐藏步骤条节省空间 */
+    }
+    
+    #chart {
+        height: 250px !important;
+    }
+    
+    .fullscreen-chart #chart {
+        height: calc(100vh - 80px) !important;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    /* 增加按钮间距，方便触摸 */
+    .btn {
+        margin: 0.25rem;
+        min-height: 44px;
+    }
+    
+    /* 优化选择框 */
+    .form-select {
+        background-size: 20px 12px;
+    }
+    
+    /* 优化表格滚动 */
+    .data-table {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* 高分辨率屏幕优化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* 确保图表在高分辨率屏幕上清晰 */
+    #chart {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* =============================================
+   增强模板功能样式
+   ============================================= */
+
+/* 布局预览样式 */
+.layout-preview {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.layout-preview .preview-container {
+    transition: var(--transition);
+}
+
+.layout-preview .preview-container:hover {
+    transform: scale(1.02);
+}
+
+.layout-preview .chart-placeholder {
+    transition: var(--transition);
+    opacity: 0.8;
+}
+
+.layout-preview .chart-placeholder:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* 模板列表增强样式 */
+.template-item {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.template-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent-color), var(--success-color));
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.template-item:hover {
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.template-item:hover::before {
+    opacity: 1;
+}
+
+.template-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.template-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.template-badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.template-badges .badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.template-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.template-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.meta-info {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.meta-info span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.meta-info i {
+    opacity: 0.7;
+}
+
+.template-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.template-actions .btn {
+    min-width: auto;
+    padding: 0.375rem 0.75rem;
+}
+
+/* 全屏布局预览样式 */
+.full-layout-preview {
+    padding: 2rem;
+    text-align: center;
+}
+
+.full-layout-preview .layout-container {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.full-layout-preview .layout-container:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.quick-preview-container {
+    padding: 1.5rem;
+}
+
+/* 多图表管理样式 */
+.chart-types-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.chart-type-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--bg-secondary);
+}
+
+.chart-type-item:hover {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+    transform: translateX(5px);
+}
+
+.chart-type-item i {
+    font-size: 1.25rem;
+}
+
+.multi-chart-canvas {
+    min-height: 300px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.canvas-container {
+    position: relative;
+    user-select: none;
+}
+
+.chart-item {
+    user-select: none;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.chart-item:hover {
+    box-shadow: var(--shadow-hover);
+    z-index: 10;
+}
+
+.chart-item.dragging {
+    opacity: 0.7;
+    transform: rotate(2deg);
+}
+
+.chart-controls {
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.chart-item:hover .chart-controls {
+    opacity: 1;
+}
+
+/* 特性标签样式 */
+.feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.feature-list .badge {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+}
+
+/* 快速预览按钮样式 */
+.quick-preview-btn {
+    animation: gentle-pulse 2s infinite;
+}
+
+.quick-preview-btn .btn {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(13, 110, 253, 0.3);
+}
+
+[data-theme="dark"] .quick-preview-btn .btn {
+    background: rgba(45, 45, 45, 0.9);
+    color: var(--text-primary);
+}
+
+@keyframes gentle-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* 模板预览表格样式 */
+.template-preview table {
+    font-size: 0.875rem;
+}
+
+.template-preview table td {
+    padding: 0.375rem 0.75rem;
+    vertical-align: top;
+}
+
+.template-preview table td:first-child {
+    width: 30%;
+    font-weight: 500;
+}
+
+/* 布局预览容器样式 */
+.layout-preview-container {
+    transition: var(--transition);
+}
+
+.layout-preview-container:hover {
+    transform: translateY(-2px);
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+    .template-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .template-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .meta-info {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .full-layout-preview {
+        padding: 1rem;
+    }
+    
+    .full-layout-preview .layout-container {
+        width: 100% !important;
+        height: 250px !important;
+    }
+    
+    .chart-types-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+    
+    .chart-type-item {
+        min-width: 120px;
+        flex-shrink: 0;
+    }
+    
+    .multi-chart-canvas {
+        min-height: 200px;
+    }
+}
+
+/* 暗色主题特殊优化 */
+[data-theme="dark"] .template-item {
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .template-item:hover {
+    border-color: var(--accent-color);
+}
+
+[data-theme="dark"] .chart-type-item {
+    background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .chart-type-item:hover {
+    background: var(--accent-color);
+}
+
+/* 步骤3模板预览框样式 */
+.template-preview-box {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.template-preview-box .preview-message {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.template-preview-box .preview-message i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.template-layout-preview {
+    transition: var(--transition);
+}
+
+.template-layout-preview:hover {
+    transform: scale(1.02);
+}
+
+.preview-chart {
+    transition: var(--transition);
+}
+
+.preview-chart:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+/* 加载动画 */
+.layout-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+}
+
+.layout-loading::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =============================================
+   布局设计功能样式
+   ============================================= */
+
+/* 布局模板选择器 */
+.layout-templates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.layout-template {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--bg-primary);
+}
+
+.layout-template:hover {
+    border-color: var(--accent-color);
+    background: var(--bg-secondary);
+}
+
+.layout-template.active {
+    border-color: var(--accent-color);
+    background: rgba(13, 110, 253, 0.1);
+}
+
+.template-preview {
+    width: 40px;
+    height: 30px;
+    position: relative;
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.template-preview.vertical {
+    flex-direction: column;
+}
+
+.template-preview.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.chart-box {
+    background: var(--accent-color);
+    border-radius: 2px;
+    opacity: 0.7;
+}
+
+.chart-box.full {
+    width: 100%;
+    height: 100%;
+}
+
+.chart-box.half {
+    flex: 1;
+    min-height: 13px;
+}
+
+.chart-box.quarter {
+    width: 100%;
+    height: 100%;
+}
+
+.layout-template span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* 布局设计器 */
+.layout-designer {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 1rem;
+    position: relative;
+}
+
+.canvas-container {
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.layout-chart {
+    transition: all 0.2s ease;
+    user-select: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.layout-chart:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+    z-index: 10;
+}
+
+.layout-chart.dragging {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    transform: rotate(2deg);
+    z-index: 20;
+}
+
+.layout-chart.selected {
+    border-color: #28a745 !important;
+    background: rgba(40, 167, 69, 0.1) !important;
+    box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.3);
+}
+
+/* 调整大小的控制点 */
+.resize-handle {
+    position: absolute;
+    background: #007bff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 15;
+}
+
+.layout-chart:hover .resize-handle,
+.layout-chart.selected .resize-handle {
+    opacity: 1;
+}
+
+.resize-handle.nw {
+    top: -5px;
+    left: -5px;
+    cursor: nw-resize;
+}
+
+.resize-handle.ne {
+    top: -5px;
+    right: -5px;
+    cursor: ne-resize;
+}
+
+.resize-handle.sw {
+    bottom: -5px;
+    left: -5px;
+    cursor: sw-resize;
+}
+
+.resize-handle.se {
+    bottom: -5px;
+    right: -5px;
+    cursor: se-resize;
+}
+
+/* 图表信息面板 */
+.chart-info-panel {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    font-size: 10px;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    z-index: 100;
+}
+
+.layout-chart:hover .chart-info-panel {
+    opacity: 1;
+}
+
+/* 拖拽状态下的样式 */
+.layout-chart.dragging {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    transform: rotate(2deg);
+    z-index: 30;
+}
+
+.layout-chart.resizing {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    z-index: 25;
+}
+
+/* 网格对齐辅助线 */
+.layout-designer.show-grid .canvas-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(to right, rgba(0,0,0,0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* 选中状态的工具栏 */
+.chart-toolbar {
+    position: absolute;
+    top: -35px;
+    right: 0;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 50;
+}
+
+.layout-chart.selected .chart-toolbar,
+.layout-chart:hover .chart-toolbar {
+    opacity: 1;
+}
+
+.chart-toolbar button {
+    background: #007bff;
+    border: none;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: all; /* 确保按钮可以接收点击事件 */
+}
+
+.chart-toolbar button:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.chart-toolbar button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.chart-toolbar button[onclick*="duplicateChart"] {
+    background: #28a745;
+}
+
+.chart-toolbar button[onclick*="duplicateChart"]:hover {
+    background: #1e7e34;
+}
+
+.chart-toolbar button[onclick*="deleteChart"] {
+    background: #dc3545;
+}
+
+.chart-toolbar button[onclick*="deleteChart"]:hover {
+    background: #c82333;
+}
+
+/* 模板预览框 */
+.template-preview-box {
+    min-height: 200px;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.preview-message {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.preview-message i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.preview-message p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.template-preview-box.has-content {
+    border-style: solid;
+    border-color: var(--success-color);
+    background: rgba(25, 135, 84, 0.05);
+}
+
+.template-preview-box.has-content .preview-message {
+    color: var(--success-color);
+}
+
+/* 最终预览区域 */
+.final-preview {
+    min-height: 500px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.final-preview-container {
+    position: relative;
+    border: 1px solid var(--border-color);
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.final-chart {
+    position: absolute;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.final-chart.active {
+    border-color: var(--success-color);
+    background: rgba(25, 135, 84, 0.05);
+    color: var(--success-color);
+}
+
+/* 图表容器样式 */
+.chart-container {
+    min-height: 300px;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+.chart-container.has-chart {
+    border-style: solid;
+    border-color: var(--success-color);
+    background: var(--bg-primary);
+}
+
+.chart-placeholder {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.chart-placeholder i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.5;
+}
+
+.chart-placeholder p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* 响应式布局设计 */
+@media (max-width: 768px) {
+    .layout-templates {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+    
+    .layout-template {
+        padding: 0.5rem;
+    }
+    
+    .template-preview {
+        width: 32px;
+        height: 24px;
+    }
+    
+    .layout-designer {
+        min-height: 250px;
+        padding: 0.5rem;
+    }
+    
+    .template-preview-box {
+        min-height: 150px;
+    }
+    
+    .final-preview {
+        min-height: 350px;
+    }
+}
+
+/* 暗色主题适配 */
+[data-theme="dark"] .layout-template {
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .layout-template:hover {
+    background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .layout-template.active {
+    background: rgba(13, 110, 253, 0.2);
+}
+
+[data-theme="dark"] .final-preview-container {
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .final-chart {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+/* 动画效果 */
+.layout-chart, .final-chart {
+    animation: chartAppear 0.3s ease-out;
+}
+
+@keyframes chartAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 拖拽指示器 */
+.layout-chart::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.layout-chart:hover::before {
+    opacity: 1;
+}
+
+/* 最终预览样式 */
+.final-preview-container {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.final-chart {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.final-chart:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
+    z-index: 100 !important;
+}
+
+.final-chart.configured {
+    border-color: #28a745 !important;
+}
+
+.final-chart.unconfigured {
+    border-color: #dc3545 !important;
+}
+
+.chart-overlay {
+    pointer-events: none;
+}
+
+.status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.status-icon.success {
+    background-color: #28a745;
+}
+
+.status-icon.error {
+    background-color: #dc3545;
+}
+
+.preview-stats .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.preview-stats .stat-item i {
+    font-size: 16px;
+}
+
+.final-layout-preview {
+    overflow: hidden;
+    position: relative;
+}
+
+.preview-actions {
+    margin-top: 16px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .preview-stats {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+    
+    .preview-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .final-layout-preview {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* 放大预览模态框 */
+.zoom-preview-modal .modal-dialog {
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+.zoom-preview-modal .modal-body {
+    padding: 0;
+    overflow: auto;
+}
+
+.zoom-preview-content {
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataSuit - 数据可视化平台</title>
+    
+    <!-- 防缓存设置 -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/fon    <!-- 版本信息 -->
+    <div class="fixed-bottom" style="pointer-events: none;">
+        <div class="container">
+            <div class="d-flex justify-content-end">
+                <small class="badge bg-info text-dark" style="opacity: 0.8; pointer-events: auto;">
+                    <i class="bi bi-calendar3"></i> 最新版本: 2025.09.22 | 
+                    <i class="bi bi-clock"></i> <span id="loadTime"></span>
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/app.js?v=20250922"></script>
+    
+    <!-- 显示加载时间 -->
+    <script>
+        document.getElementById('loadTime').textContent = new Date().toLocaleString('zh-CN');
+    </script>
+</body>strap-icons.css" rel="stylesheet">
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- PapaParse for CSV -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <!-- SheetJS for Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- html2canvas for screenshot -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    
+    <!-- Custom CSS -->
+        <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/style.css?v=20250922">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-graph-up"></i>
+                DataSuit
+                <small class="badge bg-success ms-2" style="font-size: 10px;">v2025.09.22</small>
+            </a>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-outline-light btn-sm me-3" id="themeToggle">
+                    <i class="bi bi-sun-fill" id="themeIcon"></i>
+                </button>
+                <span class="navbar-text">
+                    零代码数据可视化平台
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container-fluid py-4">
+        <!-- 进度指示器 -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="progress-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">上传数据</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">设计布局</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">配置图表</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">输出确认</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 步骤1: 数据上传 -->
+        <div class="step-content" id="step1">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-cloud-upload"></i>
+                                数据上传
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <i class="bi bi-cloud-upload upload-icon"></i>
+                                    <h6>拖放文件到此处或点击选择</h6>
+                                    <p class="text-muted">支持 CSV、Excel(XLSX/XLS)、JSON 格式</p>
+                                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.json" style="display: none;">
+                                    <button class="btn btn-outline-primary" onclick="document.getElementById('fileInput').click()">
+                                        <i class="bi bi-folder2-open"></i>
+                                        选择文件
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="upload-info mt-3" id="uploadInfo" style="display: none;">
+                                <div class="alert alert-success">
+                                    <i class="bi bi-check-circle"></i>
+                                    <span id="fileName"></span>
+                                    <small class="text-muted d-block" id="fileSize"></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-table"></i>
+                                数据预览
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="dataPreview" class="data-preview-empty">
+                                <div class="text-center text-muted">
+                                    <i class="bi bi-file-earmark-text display-4"></i>
+                                    <p class="mt-2">上传文件后显示数据预览</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 步骤2: 布局设计 -->
+        <div class="step-content" id="step2" style="display: none;">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-grid-3x3"></i>
+                                布局设计
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- 画布尺寸设置 -->
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <label class="form-label">画布宽度(px)</label>
+                                    <input type="number" class="form-control" id="canvasWidth" value="1200" min="800" max="2000" step="50">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">画布高度(px)</label>
+                                    <input type="number" class="form-control" id="canvasHeight" value="800" min="400" max="1200" step="50">
+                                </div>
+                            </div>
+
+                            <!-- 图表数量设置 -->
+                            <div class="mb-3">
+                                <label class="form-label">图表数量</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="chartCount" value="1" min="1" max="6">
+                                    <button class="btn btn-outline-primary" type="button" id="applyChartCount">
+                                        <i class="bi bi-arrow-repeat"></i>
+                                        应用
+                                    </button>
+                                </div>
+                                <div class="form-text">支持1-6个图表的布局设计</div>
+                            </div>
+
+                            <!-- 预设布局模板 -->
+                            <div class="mb-3">
+                                <label class="form-label">预设布局</label>
+                                <div class="layout-templates">
+                                    <div class="layout-template" data-layout="single">
+                                        <div class="template-preview">
+                                            <div class="chart-box full"></div>
+                                        </div>
+                                        <span>单图表</span>
+                                    </div>
+                                    <div class="layout-template" data-layout="horizontal">
+                                        <div class="template-preview">
+                                            <div class="chart-box half"></div>
+                                            <div class="chart-box half"></div>
+                                        </div>
+                                        <span>左右分布</span>
+                                    </div>
+                                    <div class="layout-template" data-layout="vertical">
+                                        <div class="template-preview vertical">
+                                            <div class="chart-box half"></div>
+                                            <div class="chart-box half"></div>
+                                        </div>
+                                        <span>上下分布</span>
+                                    </div>
+                                    <div class="layout-template" data-layout="grid">
+                                        <div class="template-preview grid">
+                                            <div class="chart-box quarter"></div>
+                                            <div class="chart-box quarter"></div>
+                                            <div class="chart-box quarter"></div>
+                                            <div class="chart-box quarter"></div>
+                                        </div>
+                                        <span>四宫格</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 布局控制按钮 -->
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button class="btn btn-outline-info" id="importLayoutTemplate">
+                                    <i class="bi bi-upload"></i>
+                                    导入模板
+                                </button>
+                                <button class="btn btn-outline-secondary" id="resetLayout">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                    重置布局
+                                </button>
+                                <button class="btn btn-primary" id="confirmLayout">
+                                    <i class="bi bi-check-lg"></i>
+                                    确认布局
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h6 class="card-title mb-0">
+                                <i class="bi bi-eye"></i>
+                                布局预览
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="layoutDesigner" class="layout-designer">
+                                <!-- 动态生成的布局设计器 -->
+                            </div>
+                            <div class="mt-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="bi bi-info-circle"></i>
+                                        拖拽图表调整位置和大小
+                                    </small>
+                                    <span class="badge bg-primary" id="chartCountBadge">1个图表</span>
+                                </div>
+                                <div class="mt-2">
+                                    <small class="text-info">
+                                        <i class="bi bi-keyboard"></i> 快捷键：方向键移动 | Ctrl+C复制 | Delete删除
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 步骤3: 图表配置 -->
+        <div class="step-content" id="step3" style="display: none;">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-gear"></i>
+                                当前图表配置
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- 图表选择器 -->
+                            <div class="mb-3">
+                                <label class="form-label">选择要配置的图表</label>
+                                <select class="form-select" id="currentChartSelector">
+                                    <option value="0">图表 1</option>
+                                </select>
+                            </div>
+
+                            <!-- 图表类型选择 -->
+                            <div class="mb-3">
+                                <label for="chartType" class="form-label">图表类型</label>
+                                <select class="form-select" id="chartType">
+                                    <option value="table">数据表格</option>
+                                    <option value="bar">柱状图</option>
+                                    <option value="horizontalBar">条形图</option>
+                                    <option value="line">折线图</option>
+                                    <option value="area">面积图</option>
+                                    <option value="multiLine">多系列折线图</option>
+                                    <option value="pie">饼图</option>
+                                    <option value="doughnut">环形图</option>
+                                    <option value="scatter">散点图</option>
+                                    <option value="polarArea">极区图</option>
+                                    <option value="radar">雷达图</option>
+                                </select>
+                            </div>
+
+                            <!-- 图表标题 -->
+                            <div class="mb-3">
+                                <label for="chartTitle" class="form-label">图表标题</label>
+                                <input type="text" class="form-control" id="chartTitle" placeholder="请输入图表标题">
+                            </div>
+
+                            <!-- X轴数据 -->
+                            <div class="mb-3" id="xAxisGroup">
+                                <label for="xAxis" class="form-label">X轴数据（分组字段）</label>
+                                <select class="form-select" id="xAxis">
+                                    <option value="">请选择X轴字段</option>
+                                </select>
+                            </div>
+
+                            <!-- Y轴数据 -->
+                            <div class="mb-3" id="yAxisGroup">
+                                <label for="yAxis" class="form-label">Y轴数据（数值字段）</label>
+                                <select class="form-select" id="yAxis">
+                                    <option value="">请选择Y轴字段</option>
+                                </select>
+                            </div>
+
+                            <!-- 数据聚合方式 -->
+                            <div class="mb-3" id="aggregationGroup">
+                                <label for="aggregationType" class="form-label">数据聚合方式</label>
+                                <select class="form-select" id="aggregationType">
+                                    <option value="none">不聚合（显示所有数据）</option>
+                                    <option value="sum">求和</option>
+                                    <option value="average">平均值</option>
+                                    <option value="max">最大值</option>
+                                    <option value="min">最小值</option>
+                                    <option value="count">计数</option>
+                                </select>
+                                <small class="form-text text-muted">当X轴有重复值时，对Y轴数据进行聚合处理</small>
+                            </div>
+
+                            <!-- 数据字段（用于饼图等） -->
+                            <div class="mb-3" id="dataFieldGroup" style="display: none;">
+                                <label for="dataField" class="form-label">数据字段</label>
+                                <select class="form-select" id="dataField">
+                                    <option value="">请选择数据字段</option>
+                                </select>
+                            </div>
+
+                            <!-- 标签字段（用于饼图等） -->
+                            <div class="mb-3" id="labelFieldGroup" style="display: none;">
+                                <label for="labelField" class="form-label">标签字段</label>
+                                <select class="form-select" id="labelField">
+                                    <option value="">请选择标签字段</option>
+                                </select>
+                            </div>
+
+                            <!-- 图表颜色配置 -->
+                            <div class="mb-3">
+                                <label class="form-label">图表颜色</label>
+                                <div class="color-options">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="colorScheme" id="colorDefault" value="default" checked>
+                                        <label class="form-check-label" for="colorDefault">
+                                            默认配色
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="colorScheme" id="colorBlue" value="blue">
+                                        <label class="form-check-label" for="colorBlue">
+                                            蓝色系
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="colorScheme" id="colorGreen" value="green">
+                                        <label class="form-check-label" for="colorGreen">
+                                            绿色系
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="colorScheme" id="colorWarm" value="warm">
+                                        <label class="form-check-label" for="colorWarm">
+                                            暖色系
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="colorScheme" id="colorCustom" value="custom">
+                                        <label class="form-check-label" for="colorCustom">
+                                            自定义
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mt-2" id="customColorPicker" style="display: none;">
+                                    <label for="primaryColor" class="form-label">主要颜色</label>
+                                    <input type="color" class="form-control form-control-color" id="primaryColor" value="#0d6efd">
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary w-100" id="generateChart">
+                                <i class="bi bi-graph-up"></i>
+                                生成图表
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h6 class="card-title mb-0">
+                                <i class="bi bi-bar-chart"></i>
+                                图表显示
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="chartContainer" class="chart-container">
+                                <div class="chart-placeholder">
+                                    <i class="bi bi-graph-up"></i>
+                                    <p>配置完成后点击生成图表</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h6 class="card-title mb-0">
+                                <i class="bi bi-eye"></i>
+                                模板预览
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="templatePreviewBox" class="template-preview-box">
+                                <div class="preview-message">
+                                    <i class="bi bi-layout-text-window-reverse"></i>
+                                    <p>在布局中的预览效果</p>
+                                </div>
+                            </div>
+                            <div class="mt-2 text-center">
+                                <small class="text-muted">实时显示在模板中的效果</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 步骤4: 输出确认 -->
+        <div class="step-content" id="step4" style="display: none;">
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-eye-fill"></i>
+                                整体预览
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="finalPreview" class="final-preview">
+                                <!-- 完整的布局预览将在这里显示 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-download"></i>
+                                输出选项
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">输出格式</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="outputFormat" id="outputPNG" value="png" checked>
+                                    <label class="form-check-label" for="outputPNG">
+                                        PNG 图片
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="outputFormat" id="outputSVG" value="svg">
+                                    <label class="form-check-label" for="outputSVG">
+                                        SVG 矢量图
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="outputFormat" id="outputPDF" value="pdf">
+                                    <label class="form-check-label" for="outputPDF">
+                                        PDF 文档
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="outputFormat" id="outputHTML" value="html">
+                                    <label class="form-check-label" for="outputHTML">
+                                        HTML 网页
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">图片质量</label>
+                                <select class="form-select" id="imageQuality">
+                                    <option value="1">高质量 (1x)</option>
+                                    <option value="2" selected>超高质量 (2x)</option>
+                                    <option value="3">打印质量 (3x)</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">字体大小调节</label>
+                                <select class="form-select" id="fontSizeScale">
+                                    <option value="0.8">较小 (0.8x)</option>
+                                    <option value="1.0">标准 (1.0x)</option>
+                                    <option value="1.2">较大 (1.2x)</option>
+                                    <option value="1.5" selected>大 (1.5x)</option>
+                                    <option value="1.8">很大 (1.8x)</option>
+                                    <option value="2.0">特大 (2.0x)</option>
+                                </select>
+                                <div class="form-text">调节下载图表中文字的大小，默认为"大"以确保清晰度</div>
+                            </div>
+
+                            <hr>
+
+                            <div class="mb-3">
+                                <h6>模板管理</h6>
+                                <div class="mb-2">
+                                    <input type="text" class="form-control" id="templateName" placeholder="模板名称">
+                                </div>
+                                <div class="mb-2">
+                                    <textarea class="form-control" id="templateDescription" rows="2" placeholder="模板描述（可选）"></textarea>
+                                </div>
+                                <button class="btn btn-outline-success w-100 mb-2" id="saveTemplate">
+                                    <i class="bi bi-save"></i>
+                                    保存为模板
+                                </button>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary" id="downloadOutput">
+                                    <i class="bi bi-download"></i>
+                                    下载输出
+                                </button>
+                                <button class="btn btn-outline-primary" id="exportTemplates">
+                                    <i class="bi bi-upload"></i>
+                                    导出模板
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 保存的模板列表 -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-collection"></i>
+                                已保存的模板
+                            </h5>
+                            <button class="btn btn-outline-danger btn-sm" id="clearTemplates">
+                                <i class="bi bi-trash"></i>
+                                清空所有
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="templatesList" class="templates-empty">
+                                <div class="text-center text-muted">
+                                    <i class="bi bi-collection display-4"></i>
+                                    <p class="mt-2">暂无保存的模板</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between">
+                    <button class="btn btn-outline-secondary" id="prevStep" style="display: none;">
+                        <i class="bi bi-arrow-left"></i>
+                        上一步
+                    </button>
+                    <button class="btn btn-primary" id="nextStep" style="display: none;">
+                        下一步
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隐藏的文件输入框 -->
+    <input type="file" id="templateFileInput" accept=".json" style="display: none;">
+
+    <!-- 模态框 - 模板详情 -->
+    <div class="modal fade" id="templateModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">模板详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="templatePreview"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-primary" id="applyTemplate">应用模板</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 - 布局预览 -->
+    <div class="modal fade" id="layoutPreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-grid"></i>
+                        布局预览
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="fullLayoutPreview" class="full-layout-preview">
+                        <!-- 动态生成布局预览内容 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-success" id="saveLayoutTemplate">
+                        <i class="bi bi-save"></i>
+                        保存此布局
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/app.js?v=20250922"></script>
+</body>
+</html>
